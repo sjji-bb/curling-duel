@@ -144,7 +144,7 @@
 <div style="height:12px"></div>
 <div id="wrap">
   <div id="stage">
-    <canvas id="cv" width="860" height="560"></canvas>
+    <canvas id="cv" width="860" height="560" role="img" aria-label="Curling sheet: top-down ice with the house, button, hog line and both teams' stones"></canvas>
     <div id="banner"><div class="bTitle" id="bannerTitle"></div><div class="bSub" id="bannerSub"></div></div>
     <div id="overlay"><div class="card">
       <div class="big" id="ovTitle">🏆 Victory!</div>
@@ -983,7 +983,10 @@ const sweepOn = () => { if (phase === 'sliding') { sweepHeld = true; sweeping = 
 const sweepOff = () => { sweepHeld = false; sweeping = false; $('sweepBtn').classList.remove('sweeping'); };
 $('sweepBtn').addEventListener('mousedown', sweepOn);
 window.addEventListener('mouseup', sweepOff);
-window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); sweepOn(); } });
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); sweepOn(); }
+  if (e.code === 'KeyM') $('muteBtn').click(); // M toggles sound, same as the button
+});
 window.addEventListener('keyup', e => { if (e.code === 'Space') sweepOff(); });
 $('restart').addEventListener('click', resetMatch);
 $('ovBtn').addEventListener('click', resetMatch);
@@ -1009,5 +1012,8 @@ function loop(now) {
 showMenu();
 requestAnimationFrame(loop);
 </script>
+<footer style="text-align:center;color:#8fa3bf;font-size:12px;padding:8px 0 14px;font-family:system-ui,sans-serif">
+  Curling Duel v1.1.0 &middot; Drag to aim &amp; set power &middot; Hold <b>Space</b> (or wiggle the mouse) to sweep &middot; <b>M</b> toggles sound
+</footer>
 </body>
 </html>
