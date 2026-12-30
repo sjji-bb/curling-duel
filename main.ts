@@ -25,12 +25,23 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // Curling Duel entry metadata: logged at build time so the dossier run is identifiable.
 const ENTRY_TITLE = 'Curling Duel';
 const ENTRY_VERSION = '1.1.0';
+const buildStartedAt = Date.now();
 console.log(`[makefun] building ${ENTRY_TITLE} v${ENTRY_VERSION} -> ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+// Sanity-check the screenshot set before building the dossier: the judge expects 3-4 images,
+// the first by name being the cover, so warn loudly here if the count drifts out of range.
+const screenshotNames = readdirSync(join(out, 'screenshots'))
+  .filter((name) => !name.startsWith('.'))
+  .sort();
+console.log(`[makefun] screenshots: ${screenshotNames.length} file(s) [${screenshotNames.join(', ')}]`);
+if (screenshotNames.length < 3 || screenshotNames.length > 4) {
+  console.warn(`[makefun] warning: expected 3-4 screenshots, found ${screenshotNames.length}`);
+}
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
@@ -48,6 +59,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`[makefun] dossier written in ${Date.now() - buildStartedAt} ms`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
