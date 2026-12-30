@@ -22,6 +22,11 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Curling Duel entry metadata: logged at build time so the dossier run is identifiable.
+const ENTRY_TITLE = 'Curling Duel';
+const ENTRY_VERSION = '1.1.0';
+console.log(`[makefun] building ${ENTRY_TITLE} v${ENTRY_VERSION} -> ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
