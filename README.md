@@ -1,5 +1,11 @@
 # Curling Duel
 
+[![make.fun bounty](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/sjji-bb/curling-duel/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/sjji-bb/curling-duel/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+
+Entered in the make.fun bounty: [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125)
+
 A complete single-file HTML5 curling game: you vs a tactical AI over 4 ends, 4 stones per end.
 
 ## Play
